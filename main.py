@@ -9,11 +9,16 @@ LINE = ("Coco-inspired home blend (10 ml): 7 ml perfumer's alcohol + 1 ml jojoba
 
 assert 1 <= len(LINE) <= 800 and "\n" not in LINE
 
-def main():
+def bottle_the_blend():
+    # Base first, heart second, top last — then fourteen days of patience.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    recipe_path = "/output/entry.txt"
+    with open(recipe_path, "w", encoding="utf-8") as recipe:
+        recipe.write(LINE)
+    print(f"copycat recipe bottled, {len(LINE)} characters, rest 14 days")
+
+def main():
+    bottle_the_blend()
 
 if __name__ == "__main__":
     main()
